@@ -1,4 +1,5 @@
 import { defineConfig } from 'tailwindcss'
+import forms from '@tailwindcss/forms'
 
 export default defineConfig({
   content: [
@@ -8,16 +9,22 @@ export default defineConfig({
   theme: {
     extend: {
       colors: {
-        primary: '#6B3E26',
-        'primary-foreground': '#FFF8F0',
-        background: '#F8F5F0',
-        muted: '#EDE7DD',
-        foreground: '#2E1C12',
-        border: '#DDD6D0',
-        accent: '#A67C52',
-        'accent-foreground': '#FFF8F0'
-      }
-    }
+        primary: '#6B3E26',               // marrón principal
+        'primary-foreground': '#FFF8F0',  // texto sobre primary
+        background: '#F8F5F0',            // fondo general
+        foreground: '#2E1C12',            // texto general
+        muted: '#EDE7DD',                  // fondo secundario
+        'muted-foreground': '#7A6B5F',    // texto sobre muted
+        border: '#DDD6D0',                 // bordes
+        accent: '#A67C52',                 // color destacado
+        'accent-foreground': '#FFF8F0',    // texto sobre accent
+      },
+      borderRadius: {
+        DEFAULT: '0.5rem',                 // radio de bordes general
+      },
+    },
   },
-  plugins: []
+  plugins: [
+    forms,  // 🔹 agrega estilos para inputs, selects, textareas
+  ],
 })

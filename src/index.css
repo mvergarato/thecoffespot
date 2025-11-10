@@ -1,11 +1,11 @@
-/* src/index.css */
-
 /* Tailwind v4 */
 @import "tailwindcss";
 
-/* Variables de color y diseño */
+/* ===========================
+   🎨 VARIABLES DE COLOR Y DISEÑO
+   =========================== */
 :root {
-  --background: oklch(77.765% 0.02772 87.871); /* fondo crema clarito */
+  --background: oklch(77.765% 0.02772 87.871);
   --foreground: oklch(0.25 0.02 45);
   --card: oklch(0.98 0.005 85);
   --card-foreground: oklch(0.25 0.02 45);
@@ -19,7 +19,9 @@
   --radius: 0.5rem;
 }
 
-/* Modo oscuro */
+/* ===========================
+   🌙 MODO OSCURO
+   =========================== */
 .dark {
   --background: oklch(0.18 0.02 45);
   --foreground: oklch(0.95 0.01 85);
@@ -34,32 +36,41 @@
   --ring: oklch(0.48 0.09 145);
 }
 
-/* Tipografías */
+/* ===========================
+   🔤 TIPOGRAFÍA Y BASE
+   =========================== */
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--background);
   color: var(--foreground);
   min-height: 100vh;
   margin: 0;
+  line-height: 1.6;
 }
 
 /* Encabezados */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Playfair Display', serif;
   color: var(--foreground);
+  margin-bottom: 0.5em;
 }
 
-/* Enlaces */
+/* ===========================
+   🔗 ENLACES
+   =========================== */
 a {
   font-weight: 500;
   color: var(--primary);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 a:hover {
   color: var(--primary-foreground);
 }
 
-/* Botones generales */
+/* ===========================
+   🧩 BOTONES
+   =========================== */
 button {
   border-radius: var(--radius);
   border: 1px solid transparent;
@@ -76,7 +87,21 @@ button:hover {
   opacity: 0.9;
 }
 
-/* Cards y layout básico */
+/* Botones específicos del carrito (+, -, papelera) */
+.cart-btn {
+  background-color: #8a6d52;
+  color: #000;
+  border-radius: 50%;
+  padding: 0.4rem;
+  transition: background-color 0.2s;
+}
+.cart-btn:hover {
+  background-color: #C79A75;
+}
+
+/* ===========================
+   🧾 CARDS Y LAYOUT BÁSICO
+   =========================== */
 .card {
   background-color: var(--card);
   color: var(--card-foreground);
@@ -85,25 +110,72 @@ button:hover {
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
-/* Inputs y formularios */
-input, textarea, select {
+/* ===========================
+   📝 INPUTS Y FORMULARIOS
+   =========================== */
+input,
+textarea,
+select {
   background-color: var(--input);
   color: var(--foreground);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.5rem;
   outline: none;
+  width: 100%;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-input:focus, textarea:focus, select:focus {
+input:focus,
+textarea:focus,
+select:focus {
   border-color: var(--ring);
-  box-shadow: 0 0 0 3px var(--ring)/30;
+  box-shadow: 0 0 0 3px var(--ring);
 }
 
-/* Contenedor global */
+/* ===========================
+   🧱 CONTENEDORES
+   =========================== */
 .container {
   max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
+}
+
+/* ===========================
+   ✨ ANIMACIONES SUAVES
+   =========================== */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   🛒 DRAWER DEL CARRITO
+   =========================== */
+.cart-drawer {
+  background-color: var(--card);
+  color: var(--foreground);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.cart-overlay {
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+}
+
+/* ===========================
+   📱 RESPONSIVE FIXES
+   =========================== */
+@media (max-width: 768px) {
+  .card {
+    padding: 0.75rem;
+  }
+  button {
+    font-size: 0.9rem;
+  }
 }

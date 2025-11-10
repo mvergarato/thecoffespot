@@ -1,31 +1,53 @@
-// src/App.jsx
-import { Navigation } from './components/Navigation';
-import { HeroSection } from './components/HeroSection';
-import { OriginSection } from './components/OriginSection';
-import { ProductsSection } from './components/ProductsSection';
-import { ShopSection } from './components/ShopSection';
-import { SubscriptionSection } from './components/SubscriptionSection';
-import { Footer } from './components/Footer';
-import './index.css';
+import { Routes, Route } from "react-router-dom";
+import { useRef } from "react";
 
-function App() {
+// Componentes principales
+import { Navigation } from "./components/Navigation";
+import { HeroSection } from "./components/HeroSection";
+import { OriginSection } from "./components/OriginSection";
+import { ProductsSection } from "./components/ProductsSection";
+import { ShopSection } from "./components/ShopSection";
+import { SubscriptionSection } from "./components/SubscriptionSection";
+import { Footer } from "./components/Footer";
+
+// Páginas
+import { CheckoutPage } from "./pages/CheckoutPage";
+import UserProfile from "./pages/UserProfile"; // 👈 Importación correcta (sin alias @)
+
+// --- Landing Page (home principal) ---
+function Landing() {
+  const cartRef = useRef(null);
+
   return (
-    <div className="font-sans bg-background text-foreground antialiased">
-      {/* Navegación fija arriba */}
-      <Navigation />
-
-      {/* Secciones principales */}
-      <main className="flex flex-col gap-24">
+    <>
+      <main className="flex flex-col gap-24 mt-16">
         <HeroSection />
         <OriginSection />
-        <ProductsSection />
+        <ProductsSection cartRef={cartRef} />
         <ShopSection />
         <SubscriptionSection />
       </main>
-
-      {/* Footer */}
       <Footer />
-    </div>
+    </>
+  );
+}
+
+// --- App principal ---
+function App() {
+  const cartRef = useRef(null);
+
+  return (
+    <>
+      {/* Navbar fija */}
+      <Navigation cartRef={cartRef} />
+
+      {/* Rutas principales */}
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/profile" element={<UserProfile />} /> {/* 👈 Nueva ruta */}
+      </Routes>
+    </>
   );
 }
 

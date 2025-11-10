@@ -33,7 +33,7 @@ const plans = [
     popular: true,
   },
   {
-    name: "Conocedor",
+    name: "Signature",
     price: "59,99€",
     frequency: "al mes",
     description: "La experiencia definitiva para los amantes del café",
